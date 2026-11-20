@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17203a">
+    <title>Create account | Nexora</title>
+    <style>
+        :root { --ink:#17203a;--muted:#74798a;--line:#e5e7ef;--primary:#6757d9;--primary-dark:#5546c1; }
+        * { box-sizing:border-box; }
+        body { margin:0;min-height:100vh;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f3f4f8; }
+        .page { min-height:100vh;display:grid;grid-template-columns:minmax(400px,1.08fr) minmax(430px,.92fr); }
+        .brand-panel {
+            position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+            min-height:100vh;padding:48px 64px;color:#fff;
+            background:radial-gradient(circle at 78% 18%,rgba(126,113,224,.55),transparent 25%),linear-gradient(145deg,#20284d,#171d38);
+        }
+        .brand-panel:before,.brand-panel:after { content:"";position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:50%; }
+        .brand-panel:before { width:520px;height:520px;right:-260px;bottom:-180px; }
+        .brand-panel:after { width:340px;height:340px;right:-170px;bottom:-90px; }
+        .brand,.mobile-brand { display:flex;align-items:center;gap:11px;font-weight:750; }
+        .brand-mark { width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16); }
+        .brand-mark svg { width:22px;height:22px; }
+        .brand-copy { position:relative;z-index:1;max-width:520px;margin:auto 0; }
+        .eyebrow { margin:0 0 18px;color:#bfbaff;font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase; }
+        .brand-copy h1 { margin:0;max-width:500px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(46px,5vw,72px);line-height:1.02;letter-spacing:-3px; }
+        .brand-copy p:last-child { max-width:460px;margin:24px 0 0;color:#cfd2df;font-size:17px;line-height:1.7; }
+        .panel-footer { position:relative;z-index:1;color:#9fa4bd;font-size:13px; }
+        .login-panel { display:grid;place-items:center;padding:48px;background:#fff; }
+        .login-wrap { width:min(100%,410px); }
+        .mobile-brand { display:none; }
+        .login-wrap h2 { margin:0 0 8px;font-size:34px;letter-spacing:-1.2px; }
+        .subtitle { margin:0 0 24px;color:var(--muted);font-size:15px; }
+        .field { margin-bottom:12px; }
+        .field-heading { margin-bottom:8px; }
+        label { font-size:13px;font-weight:700; }
+        .input-wrap { position:relative; }
+        input {
+            width:100%;height:52px;border:1px solid var(--line);border-radius:10px;outline:none;
+            padding:0 48px 0 15px;background:#fff;color:var(--ink);font:inherit;font-size:14px;
+        }
+        input::placeholder { color:#adb1bf; }
+        input:focus { border-color:#9185df;box-shadow:0 0 0 4px rgba(103,87,217,.10); }
+        input[aria-invalid="true"] { border-color:#d85f68; }
+        .toggle-password { position:absolute;right:10px;top:50%;width:34px;height:34px;transform:translateY(-50%);display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:#9296a5;cursor:pointer; }
+        .toggle-password:hover { background:#f4f4f8;color:var(--ink); }
+        .toggle-password svg { width:18px;height:18px; }
+        .error { min-height:14px;margin:5px 0 0;color:#b94a54;font-size:12px; }
+        .submit { width:100%;height:52px;border:0;border-radius:10px;background:var(--primary);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(103,87,217,.22); }
+        .submit:hover { background:var(--primary-dark);transform:translateY(-1px); }
+        .signup { margin:20px 0 0;text-align:center;color:var(--muted);font-size:13px; }
+        .signup a { color:var(--primary);font-weight:800;text-decoration:none; }
+        .success { display:none;margin:0 0 14px;padding:12px 14px;border-radius:9px;background:#edf8f1;color:#287247;font-size:13px; }
+        @media (max-width:900px) {
+            .page { grid-template-columns:1fr; }
+            .brand-panel { display:none; }
+            .login-panel { min-height:100vh;padding:32px 24px;align-content:center; }
+            .mobile-brand { display:flex;margin-bottom:36px; }
+            .mobile-brand .brand-mark { color:#fff;background:var(--ink); }
+        }
+        @media (max-width:480px) {
+            .login-panel { padding:24px 18px; }
+            .login-wrap h2 { font-size:30px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="brand-panel" aria-label="Nexora introduction">
+            <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l7 7 7-7v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nexora</div>
+            <div class="brand-copy">
+                <p class="eyebrow">Start together</p>
+                <h1>Build what matters.</h1>
+                <p>Create a secure workspace for your team and turn shared ideas into meaningful progress.</p>
+            </div>
+            <div class="panel-footer">&copy; 2026 Nexora Inc.</div>
+        </section>
+        <section class="login-panel">
+            <div class="login-wrap">
+                <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l7 7 7-7v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nexora</div>
+                <h2>Create your account</h2>
+                <p class="subtitle">Start your Nexora workspace in less than a minute.</p>
+                <div class="success" id="successMessage" role="status">Account created successfully.</div>
+                <form id="signupform" novalidate>
+                    <div class="field">
+                        <div class="field-heading"><label for="username">Full name</label></div>
+                        <input type="text" id="username" name="username" placeholder="Your full name" autocomplete="name" aria-describedby="usernameError">
+                        <p class="error" id="usernameError"></p>
+                    </div>
+                    <div class="field">
+                        <div class="field-heading"><label for="email">Email address</label></div>
+                        <input type="email" id="email" name="email" placeholder="name@company.com" autocomplete="email" aria-describedby="emailError">
+                        <p class="error" id="emailError"></p>
+                    </div>
+                    <div class="field">
+                        <div class="field-heading"><label for="password">Password</label></div>
+                        <div class="input-wrap">
+                            <input type="password" id="password" name="password" placeholder="Create a strong password" autocomplete="new-password" aria-describedby="passwordError">
+                            <button class="toggle-password" type="button" aria-label="Show password" aria-controls="password"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg></button>
+                        </div>
+                        <p class="error" id="passwordError"></p>
+                    </div>
+                    <div class="field">
+                        <div class="field-heading"><label for="cpassword">Confirm password</label></div>
+                        <input type="password" id="cpassword" name="cpassword" placeholder="Repeat your password" autocomplete="new-password" aria-describedby="cpasswordError">
+                        <p class="error" id="cpasswordError"></p>
+                    </div>
+                    <button class="submit" type="submit">Create account</button>
+                </form>
+                <p class="signup">Already have an account? <a href="../../Login.html">Sign in</a></p>
+            </div>
+        </section>
+    </main>
+    <script src="https://code.jquery.com/jquery-4.0.0.js" crossorigin="anonymous"></script>
+    <script>
+        $(function () {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const strongPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+            function setFieldState($field, message) {
+                $("#" + $field.attr("id") + "Error").text(message || "");
+                $field.attr("aria-invalid", message ? "true" : "false");
+            }
+            function validateName() {
+                const value = $.trim($("#username").val());
+                if (value.length < 6) { setFieldState($("#username"), "Name must contain at least 6 characters."); return false; }
+                setFieldState($("#username"), ""); return true;
+            }
+            function validateEmail() {
+                const value = $.trim($("#email").val());
+                if (!value) { setFieldState($("#email"), "Please enter your email address."); return false; }
+                if (!emailPattern.test(value)) { setFieldState($("#email"), "Enter a valid email address."); return false; }
+                setFieldState($("#email"), ""); return true;
+            }
+            function validatePassword() {
+                const value = $("#password").val();
+                if (!strongPattern.test(value)) { setFieldState($("#password"), "Use 8+ characters with uppercase, lowercase, and a number."); return false; }
+                setFieldState($("#password"), "");
+                validateConfirm();
+                return true;
+            }
+            function validateConfirm() {
+                const value = $("#cpassword").val();
+                if (!value) { setFieldState($("#cpassword"), "Please confirm your password."); return false; }
+                if (value !== $("#password").val()) { setFieldState($("#cpassword"), "Passwords do not match."); return false; }
+                setFieldState($("#cpassword"), ""); return true;
+            }
+            $("#username").on("blur", validateName);
+            $("#email").on("blur", validateEmail);
+            $("#password").on("blur", validatePassword);
+            $("#cpassword").on("blur", validateConfirm);
+            $("#username, #email, #password, #cpassword").on("input", function () {
+                setFieldState($(this), "");
+                $("#successMessage").hide();
+            });
+            $(".toggle-password").on("click", function () {
+                const $password = $("#password");
+                const isHidden = $password.attr("type") === "password";
+                $password.attr("type", isHidden ? "text" : "password");
+                $(this).attr("aria-label", isHidden ? "Hide password" : "Show password");
+            });
+            $("#signupform").on("submit", function (event) {
+                event.preventDefault();
+                if (validateName() && validateEmail() && validatePassword() && validateConfirm()) $("#successMessage").fadeIn(180);
+            });
+        });
+    </script>
+</body>
+</html>
